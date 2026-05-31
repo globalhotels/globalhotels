@@ -108,7 +108,7 @@ function HotelPage() {
         <div className="container-luxe">
           <SectionHeader eyebrow="Amenities" title="Every comfort, considered" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {hotel.amenities.map((a) => (
+            {hotel.amenities.map((a: string) => (
               <div key={a} className="bg-card border border-border p-5 flex items-center gap-3">
                 <div className="w-9 h-9 bg-gradient-gold flex items-center justify-center"><Check className="w-4 h-4 text-onyx" /></div>
                 <span className="text-sm">{a}</span>
