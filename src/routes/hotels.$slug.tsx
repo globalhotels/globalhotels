@@ -98,7 +98,7 @@ function HotelPage() {
           <h1 className="text-4xl md:text-6xl lg:text-7xl max-w-3xl">{hotel.name}</h1>
           <p className="mt-4 text-lg md:text-xl text-white/80 max-w-xl">{hotel.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-4 text-sm text-white/70">
-            <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-gold" /> {SITE.location}</span>
+            <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-gold" /> {hotel.address ?? SITE.location}</span>
             <span className="flex items-center gap-2"><Star className="w-4 h-4 text-gold" /> Guest favourite</span>
           </div>
         </div>
@@ -118,6 +118,12 @@ function HotelPage() {
               Located in serene Ibara GRA, {hotel.name} sits within walking distance of our sister hotels
               and Abeokuta's most iconic attractions.
             </p>
+            {hotel.address && (
+              <div className="mt-6 flex gap-3 items-start">
+                <MapPin className="w-5 h-5 text-gold mt-1 shrink-0" />
+                <p className="text-sm text-muted-foreground leading-relaxed">{hotel.address}</p>
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 gap-4">
             {(GALLERIES[hotel.slug] ?? [g1, g2, g3, g4]).slice(0, 4).map((img, i) => (
