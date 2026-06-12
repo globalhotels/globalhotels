@@ -3,9 +3,9 @@ export const SITE = {
   short: "Global Hotels",
   tagline: "Comfort. Hospitality. Affordable Luxury.",
   location: "Ibara GRA, Abeokuta, Ogun State, Nigeria",
-  phone: "+2348000000000",
-  phoneDisplay: "+234 800 000 0000",
-  whatsapp: "2348000000000",
+  phone: "+2348035473581",
+  phoneDisplay: "+234 803 547 3581",
+  whatsapp: "2348035473581",
   email: "reservations@globalhotelsng.com",
 };
 

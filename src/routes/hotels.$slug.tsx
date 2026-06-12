@@ -11,12 +11,25 @@ import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
 import house5 from "@/assets/hotel-house5.jpg";
 import mercy from "@/assets/hotel-mercy.jpg";
-import peace from "@/assets/hotel-peace.jpg";
+import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
+import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
+import peaceRoom2 from "@/assets/peace-room-2.jpg.asset.json";
+import peaceRoom3 from "@/assets/peace-room-3.jpg.asset.json";
+import peaceRoom4 from "@/assets/peace-room-4.jpg.asset.json";
+import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
+import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
+import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
 
 const IMAGES: Record<string, string> = {
   "house-5": house5,
   "mercy-haven": mercy,
-  "peace-vil": peace,
+  "peace-vil": peaceExterior.url,
+};
+
+const GALLERIES: Record<string, string[]> = {
+  "peace-vil": [peaceRoom1.url, peaceRoom3.url, peaceRoom5.url, peaceRoom6.url, peaceRoom2.url, peaceRoom4.url, peaceBathroom.url, peaceExterior.url],
+  "house-5": [g1, g2, g3, g4],
+  "mercy-haven": [g1, g2, g3, g4],
 };
 
 const ROOMS = [
@@ -97,7 +110,7 @@ function HotelPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {[g1, g2, g3, g4].map((img, i) => (
+            {(GALLERIES[hotel.slug] ?? [g1, g2, g3, g4]).slice(0, 4).map((img, i) => (
               <img key={i} src={img} alt="" loading="lazy" className={`w-full h-48 md:h-56 object-cover ${i % 2 === 0 ? "translate-y-6" : ""}`} />
             ))}
           </div>

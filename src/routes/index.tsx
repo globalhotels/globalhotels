@@ -9,12 +9,16 @@ import { HotelCard } from "@/components/site/HotelCard";
 import { HOTELS, SITE } from "@/lib/site";
 import dining from "@/assets/dining.jpg";
 import recreation from "@/assets/recreation.jpg";
-import g1 from "@/assets/gallery-1.jpg";
-import g2 from "@/assets/gallery-2.jpg";
-import g3 from "@/assets/gallery-3.jpg";
-import g4 from "@/assets/gallery-4.jpg";
-import hero3 from "@/assets/hero-3.jpg";
-import hero2 from "@/assets/hero-2.jpg";
+import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
+import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
+import peaceRoom2 from "@/assets/peace-room-2.jpg.asset.json";
+import peaceRoom3 from "@/assets/peace-room-3.jpg.asset.json";
+import peaceRoom4 from "@/assets/peace-room-4.jpg.asset.json";
+import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
+import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
+import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
+const hero3 = { url: peaceRoom3.url };
+const hero2 = { url: peaceRoom1.url };
 
 export const Route = createFileRoute("/")({
   head: () => ({
