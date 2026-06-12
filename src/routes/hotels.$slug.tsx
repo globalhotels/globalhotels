@@ -9,7 +9,12 @@ import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
-import house5 from "@/assets/hotel-house5.jpg";
+import house5Exterior from "@/assets/house5-exterior.jpg.asset.json";
+import house5Driveway from "@/assets/house5-driveway.jpg.asset.json";
+import house5Driveway2 from "@/assets/house5-driveway-2.jpg.asset.json";
+import house5Room1 from "@/assets/house5-room-1.jpg.asset.json";
+import house5Room2 from "@/assets/house5-room-2.jpg.asset.json";
+import house5Lounge from "@/assets/house5-lounge.jpg.asset.json";
 import mercyExterior from "@/assets/mercy-exterior.jpg.asset.json";
 import mercyRoom1 from "@/assets/mercy-room-1.jpg.asset.json";
 import mercyRoom2 from "@/assets/mercy-room-2.jpg.asset.json";
@@ -26,14 +31,14 @@ import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
 import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
 
 const IMAGES: Record<string, string> = {
-  "house-5": house5,
+  "house-5": house5Exterior.url,
   "mercy-haven": mercyExterior.url,
   "peace-vil": peaceExterior.url,
 };
 
 const GALLERIES: Record<string, string[]> = {
   "peace-vil": [peaceRoom1.url, peaceRoom3.url, peaceRoom5.url, peaceRoom6.url, peaceRoom2.url, peaceRoom4.url, peaceBathroom.url, peaceExterior.url],
-  "house-5": [g1, g2, g3, g4],
+  "house-5": [house5Room1.url, house5Room2.url, house5Lounge.url, house5Driveway.url, house5Driveway2.url, house5Exterior.url],
   "mercy-haven": [mercyRoom1.url, mercyRoom2.url, mercyRoom3.url, mercyExterior.url, mercyHallway.url, mercyDriveway.url],
 };
 
