@@ -17,8 +17,8 @@ import peaceRoom4 from "@/assets/peace-room-4.jpg.asset.json";
 import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
 import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
 import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
-const hero3 = { url: peaceRoom3.url };
-const hero2 = { url: peaceRoom1.url };
+const hero3Url = peaceRoom3.url;
+const hero2Url = peaceRoom1.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,8 +68,8 @@ function Index() {
       <section className="py-24 md:py-32">
         <div className="container-luxe grid lg:grid-cols-2 gap-16 items-center">
           <div className="relative">
-            <img src={hero3} alt="Luxury lobby" loading="lazy" className="w-full aspect-[4/5] object-cover" />
-            <img src={hero2} alt="Suite" loading="lazy" className="hidden md:block absolute -bottom-10 -right-10 w-64 aspect-square object-cover border-8 border-background shadow-luxe" />
+            <img src={hero3Url} alt="Peace Vil interior" loading="lazy" className="w-full aspect-[4/5] object-cover" />
+            <img src={hero2Url} alt="Peace Vil suite" loading="lazy" className="hidden md:block absolute -bottom-10 -right-10 w-64 aspect-square object-cover border-8 border-background shadow-luxe" />
           </div>
           <div>
             <div className="gold-divider mb-5">About Global Hotels</div>
@@ -261,7 +261,7 @@ function Index() {
         <div className="container-luxe">
           <SectionHeader eyebrow="Gallery" title="A glimpse of our world" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[g1, g2, g3, g4, hero2, hero3, dining, recreation].map((src, i) => (
+            {[peaceExterior.url, peaceRoom1.url, peaceRoom3.url, peaceRoom5.url, peaceRoom6.url, peaceRoom2.url, peaceRoom4.url, peaceBathroom.url].map((src, i) => (
               <div key={i} className={`overflow-hidden ${i % 5 === 0 ? "row-span-2 aspect-[1/2]" : "aspect-square"}`}>
                 <img src={src} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
               </div>
