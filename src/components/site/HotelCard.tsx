@@ -3,12 +3,12 @@ import { ArrowUpRight, Check } from "lucide-react";
 import type { Hotel } from "@/lib/site";
 import house5 from "@/assets/hotel-house5.jpg";
 import mercy from "@/assets/hotel-mercy.jpg";
-import peace from "@/assets/hotel-peace.jpg";
+import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
 
 const IMAGES: Record<string, string> = {
   "house-5": house5,
   "mercy-haven": mercy,
-  "peace-vil": peace,
+  "peace-vil": peaceExterior.url,
 };
 
 export function HotelCard({ hotel }: { hotel: Hotel }) {
