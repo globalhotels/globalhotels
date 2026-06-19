@@ -9,6 +9,9 @@ import { HotelCard } from "@/components/site/HotelCard";
 import { HOTELS, SITE } from "@/lib/site";
 import dining from "@/assets/dining.jpg";
 import recreation from "@/assets/recreation.jpg";
+import snooker1 from "@/assets/snooker-1.jpg.asset.json";
+import snooker2 from "@/assets/snooker-2.jpg.asset.json";
+import snooker3 from "@/assets/snooker-3.jpg.asset.json";
 import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
 import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
 import peaceRoom2 from "@/assets/peace-room-2.jpg.asset.json";
@@ -184,7 +187,11 @@ function Index() {
               ))}
             </div>
           </div>
-          <img src={recreation} alt="Snooker lounge" loading="lazy" className="w-full aspect-[5/4] object-cover order-first lg:order-last" />
+          <div className="order-first lg:order-last grid grid-cols-2 gap-3">
+            <img src={snooker1.url} alt="Snooker lounge with bar and pool table" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover" />
+            <img src={snooker2.url} alt="Pool table and bar area" loading="lazy" className="w-full aspect-square object-cover" />
+            <img src={snooker3.url} alt="Snooker table close-up" loading="lazy" className="w-full aspect-square object-cover" />
+          </div>
         </div>
       </section>
 
