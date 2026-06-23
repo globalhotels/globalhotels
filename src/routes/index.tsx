@@ -7,7 +7,6 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { HotelCard } from "@/components/site/HotelCard";
 import { HOTELS, SITE } from "@/lib/site";
-import dining from "@/assets/dining.jpg";
 import recreation from "@/assets/recreation.jpg";
 import snooker1 from "@/assets/snooker-1.jpg.asset.json";
 import snooker2 from "@/assets/snooker-2.jpg.asset.json";
@@ -153,21 +152,18 @@ function Index() {
 
       {/* Dining */}
       <section className="py-24 md:py-32 bg-onyx text-white">
-        <div className="container-luxe grid lg:grid-cols-2 gap-12 items-center">
-          <img src={dining} alt="Signature plate" loading="lazy" className="w-full aspect-[5/4] object-cover" />
-          <div>
-            <div className="gold-divider mb-5">Dining Experience</div>
-            <h2 className="text-3xl md:text-5xl text-white leading-tight mb-6">From jollof to fine continental</h2>
-            <p className="text-white/70 mb-8 leading-relaxed">
-              Our experienced chefs prepare freshly cooked Nigerian delicacies and continental favourites,
-              served in a warm restaurant atmosphere with truly personalised attention.
-            </p>
-            <ul className="grid sm:grid-cols-2 gap-3 text-sm text-white/80">
-              {["Nigerian Delicacies", "Continental Dishes", "Freshly Prepared", "Personalised Dining", "Experienced Chefs", "Warm Atmosphere"].map((x) => (
-                <li key={x} className="flex items-center gap-2"><Utensils className="w-4 h-4 text-gold" /> {x}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="container-luxe max-w-3xl text-center">
+          <div className="gold-divider mb-5 justify-center">Dining Experience</div>
+          <h2 className="text-3xl md:text-5xl text-white leading-tight mb-6">From jollof to fine continental</h2>
+          <p className="text-white/70 mb-8 leading-relaxed">
+            Our experienced chefs prepare freshly cooked Nigerian delicacies and continental favourites,
+            served in a warm restaurant atmosphere with truly personalised attention.
+          </p>
+          <ul className="grid sm:grid-cols-2 gap-3 text-sm text-white/80 text-left">
+            {["Nigerian Delicacies", "Continental Dishes", "Freshly Prepared", "Personalised Dining", "Experienced Chefs", "Warm Atmosphere"].map((x) => (
+              <li key={x} className="flex items-center gap-2"><Utensils className="w-4 h-4 text-gold" /> {x}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

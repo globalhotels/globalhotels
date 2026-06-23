@@ -31,7 +31,7 @@ import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
 import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
 
 const IMAGES: Record<string, string> = {
-  "house-5": house5Exterior.url,
+  "house-5": house5Room1.url,
   "mercy-haven": mercyExterior.url,
   "peace-vil": peaceExterior.url,
 };
