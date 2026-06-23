@@ -172,18 +172,23 @@ function HotelPage() {
       <section className="py-20 md:py-28">
         <div className="container-luxe">
           <SectionHeader eyebrow="Rooms & Rates" title="Choose your perfect room" />
-          <div className="grid md:grid-cols-3 gap-6">
-            {ROOMS.map((r) => (
-              <div key={r.name} className="bg-card border border-border p-7 hover-lift">
-                <h3 className="text-xl mb-2">{r.name}</h3>
-                <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">{r.beds}</p>
-                <p className="text-sm text-muted-foreground mb-6">{r.desc}</p>
-                <div className="flex items-baseline justify-between border-t border-border pt-4">
-                  <div>
-                    <div className="text-xs text-muted-foreground">From</div>
-                    <div className="text-2xl font-serif">₦{r.from.toLocaleString()}</div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(ROOMS_BY_HOTEL[hotel.slug] ?? DEFAULT_ROOMS).map((r) => (
+              <div key={r.name} className="bg-card border border-border overflow-hidden hover-lift flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={r.image} alt={r.name} loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="p-7 flex flex-col flex-1">
+                  <h3 className="text-xl mb-2">{r.name}</h3>
+                  <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">{r.beds}</p>
+                  <p className="text-sm text-muted-foreground mb-6">{r.desc}</p>
+                  <div className="flex items-baseline justify-between border-t border-border pt-4 mt-auto">
+                    <div>
+                      <div className="text-xs text-muted-foreground">From</div>
+                      <div className="text-2xl font-serif">₦{r.from.toLocaleString()}</div>
+                    </div>
+                    <Link to="/contact" className="text-sm text-gold border-b border-gold pb-0.5 hover:opacity-80">Reserve</Link>
                   </div>
-                  <Link to="/contact" className="text-sm text-gold border-b border-gold pb-0.5 hover:opacity-80">Reserve</Link>
                 </div>
               </div>
             ))}
