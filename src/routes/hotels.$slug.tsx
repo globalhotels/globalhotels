@@ -42,10 +42,32 @@ const GALLERIES: Record<string, string[]> = {
   "mercy-haven": [mercyRoom1.url, mercyRoom2.url, mercyRoom3.url, mercyExterior.url, mercyHallway.url, mercyDriveway.url],
 };
 
-const ROOMS = [
-  { name: "Standard Room", from: 35000, beds: "1 Queen", desc: "Cozy modern room with all essential comforts." },
-  { name: "Deluxe Room", from: 55000, beds: "1 King", desc: "Spacious room with premium linens and city view." },
-  { name: "Executive Suite", from: 95000, beds: "1 King + Lounge", desc: "Suite with separate lounge and bathtub." },
+type Room = { name: string; from: number; beds: string; desc: string; image: string };
+
+const ROOMS_BY_HOTEL: Record<string, Room[]> = {
+  "peace-vil": [
+    { name: "Economy Single", from: 25000, beds: "1 Single", desc: "Comfortable single room ideal for solo travellers.", image: peaceRoom1.url },
+    { name: "Standard Double", from: 30000, beds: "1 Double", desc: "Well-appointed double room with all essentials.", image: peaceRoom2.url },
+    { name: "Deluxe Double", from: 35000, beds: "1 Double", desc: "Spacious deluxe double with elevated finishes.", image: peaceRoom3.url },
+    { name: "Kings Studio", from: 50000, beds: "1 King", desc: "Premium studio with king bed and lounge area.", image: peaceRoom5.url },
+  ],
+  "house-5": [
+    { name: "Classic Single", from: 20000, beds: "1 Single", desc: "Cozy classic room with everything you need.", image: house5Room1.url },
+    { name: "Standard Room", from: 23500, beds: "1 Queen", desc: "Modern standard room with premium comforts.", image: house5Room2.url },
+    { name: "Executive", from: 28500, beds: "1 King", desc: "Executive room with lounge access and extra space.", image: house5Lounge.url },
+  ],
+  "mercy-haven": [
+    { name: "Single", from: 19000, beds: "1 Single", desc: "Warm, welcoming single room.", image: mercyRoom1.url },
+    { name: "Standard", from: 20000, beds: "1 Queen", desc: "Refined standard room with thoughtful touches.", image: mercyRoom2.url },
+    { name: "Deluxe", from: 22000, beds: "1 Queen", desc: "Deluxe room with elegant finishes.", image: mercyRoom3.url },
+    { name: "Executive", from: 22000, beds: "1 King", desc: "Spacious executive room for an elevated stay.", image: mercyHallway.url },
+  ],
+};
+
+const DEFAULT_ROOMS: Room[] = [
+  { name: "Standard Room", from: 35000, beds: "1 Queen", desc: "Cozy modern room with all essential comforts.", image: g1 },
+  { name: "Deluxe Room", from: 55000, beds: "1 King", desc: "Spacious room with premium linens and city view.", image: g2 },
+  { name: "Executive Suite", from: 95000, beds: "1 King + Lounge", desc: "Suite with separate lounge and bathtub.", image: g3 },
 ];
 
 export const Route = createFileRoute("/hotels/$slug")({
@@ -150,18 +172,23 @@ function HotelPage() {
       <section className="py-20 md:py-28">
         <div className="container-luxe">
           <SectionHeader eyebrow="Rooms & Rates" title="Choose your perfect room" />
-          <div className="grid md:grid-cols-3 gap-6">
-            {ROOMS.map((r) => (
-              <div key={r.name} className="bg-card border border-border p-7 hover-lift">
-                <h3 className="text-xl mb-2">{r.name}</h3>
-                <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">{r.beds}</p>
-                <p className="text-sm text-muted-foreground mb-6">{r.desc}</p>
-                <div className="flex items-baseline justify-between border-t border-border pt-4">
-                  <div>
-                    <div className="text-xs text-muted-foreground">From</div>
-                    <div className="text-2xl font-serif">₦{r.from.toLocaleString()}</div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(ROOMS_BY_HOTEL[hotel.slug] ?? DEFAULT_ROOMS).map((r) => (
+              <div key={r.name} className="bg-card border border-border overflow-hidden hover-lift flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={r.image} alt={r.name} loading="lazy" className="w-full h-full object-cover" />
+                </div>
+                <div className="p-7 flex flex-col flex-1">
+                  <h3 className="text-xl mb-2">{r.name}</h3>
+                  <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">{r.beds}</p>
+                  <p className="text-sm text-muted-foreground mb-6">{r.desc}</p>
+                  <div className="flex items-baseline justify-between border-t border-border pt-4 mt-auto">
+                    <div>
+                      <div className="text-xs text-muted-foreground">From</div>
+                      <div className="text-2xl font-serif">₦{r.from.toLocaleString()}</div>
+                    </div>
+                    <Link to="/contact" className="text-sm text-gold border-b border-gold pb-0.5 hover:opacity-80">Reserve</Link>
                   </div>
-                  <Link to="/contact" className="text-sm text-gold border-b border-gold pb-0.5 hover:opacity-80">Reserve</Link>
                 </div>
               </div>
             ))}

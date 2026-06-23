@@ -20,7 +20,7 @@ export const HOTELS = [
     address:
       "Ibara Housing Estate (Landmark: Former Governor Amosun House, Opic Building), No. 5 Sobosowemimo Crescent, opposite Iysuim School, after Ogun State Housing Corporation, Ibara, Abeokuta 110252, Ogun State.",
     amenities: ["Free Wi-Fi", "Air Conditioning", "Daily Housekeeping", "Smart TV", "24h Reception", "Workspace"],
-    priceFrom: 35000,
+    priceFrom: 20000,
   },
   {
     slug: "mercy-haven",
@@ -32,7 +32,7 @@ export const HOTELS = [
     address:
       "No. 16 Saidu Balogun Street, behind former Jumia Travel office, beside Fulham School, Ilugun, Abeokuta 110101, Ogun State.",
     amenities: ["Complimentary Breakfast", "Free Wi-Fi", "Lounge Access", "Premium Linens", "Concierge", "Airport Shuttle"],
-    priceFrom: 55000,
+    priceFrom: 19000,
   },
   {
     slug: "peace-vil",
@@ -44,7 +44,7 @@ export const HOTELS = [
     address:
       "1, Prof Ope Adekunle, off Aderupoko Road, opposite Shishi Cuisine / Lyceum Montessori School, Ibara Housing Estate, Abeokuta 110252, Ogun State.",
     amenities: ["Complimentary Breakfast", "High-Speed Wi-Fi", "Garden Courtyard", "Daily Housekeeping", "Modern Rooms", "Warm Service"],
-    priceFrom: 45000,
+    priceFrom: 25000,
   },
 ] as const;
 
