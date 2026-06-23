@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Hotel } from "@/lib/site";
-import house5Exterior from "@/assets/house5-exterior.jpg.asset.json";
+import house5Room1 from "@/assets/house5-room-1.jpg.asset.json";
 import mercyExterior from "@/assets/mercy-exterior.jpg.asset.json";
 import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
 
 const IMAGES: Record<string, string> = {
-  "house-5": house5Exterior.url,
+  "house-5": house5Room1.url,
   "mercy-haven": mercyExterior.url,
   "peace-vil": peaceExterior.url,
 };
