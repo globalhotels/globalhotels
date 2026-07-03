@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
-import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
-import peaceRoom3 from "@/assets/peace-room-3.jpg.asset.json";
-import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
+import peaceExterior from "@/assets/peace-exterior.jpg";
+import peaceRoom1 from "@/assets/peace-room-1.jpg";
+import peaceRoom3 from "@/assets/peace-room-3.jpg";
+import peaceRoom5 from "@/assets/peace-room-5.jpg";
 
-const SLIDES = [peaceExterior.url, peaceRoom3.url, peaceRoom1.url, peaceRoom5.url];
+const SLIDES = [peaceExterior, peaceRoom3, peaceRoom1, peaceRoom5];
 
 export function HeroSlider() {
   const [i, setI] = useState(0);

@@ -8,19 +8,19 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { HotelCard } from "@/components/site/HotelCard";
 import { HOTELS, SITE } from "@/lib/site";
 import recreation from "@/assets/recreation.jpg";
-import snooker1 from "@/assets/snooker-1.jpg.asset.json";
-import snooker2 from "@/assets/snooker-2.jpg.asset.json";
-import snooker3 from "@/assets/snooker-3.jpg.asset.json";
-import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
-import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
-import peaceRoom2 from "@/assets/peace-room-2.jpg.asset.json";
-import peaceRoom3 from "@/assets/peace-room-3.jpg.asset.json";
-import peaceRoom4 from "@/assets/peace-room-4.jpg.asset.json";
-import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
-import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
-import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
-const hero3Url = peaceRoom3.url;
-const hero2Url = peaceRoom1.url;
+import snooker1 from "@/assets/snooker-1.jpg";
+import snooker2 from "@/assets/snooker-2.jpg";
+import snooker3 from "@/assets/snooker-3.jpg";
+import peaceExterior from "@/assets/peace-exterior.jpg";
+import peaceRoom1 from "@/assets/peace-room-1.jpg";
+import peaceRoom2 from "@/assets/peace-room-2.jpg";
+import peaceRoom3 from "@/assets/peace-room-3.jpg";
+import peaceRoom4 from "@/assets/peace-room-4.jpg";
+import peaceRoom5 from "@/assets/peace-room-5.jpg";
+import peaceRoom6 from "@/assets/peace-room-6.jpg";
+import peaceBathroom from "@/assets/peace-bathroom.jpg";
+const hero3Url = peaceRoom3;
+const hero2Url = peaceRoom1;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -184,9 +184,9 @@ function Index() {
             </div>
           </div>
           <div className="order-first lg:order-last grid grid-cols-2 gap-3">
-            <img src={snooker1.url} alt="Snooker lounge with bar and pool table" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover" />
-            <img src={snooker2.url} alt="Pool table and bar area" loading="lazy" className="w-full aspect-square object-cover" />
-            <img src={snooker3.url} alt="Snooker table close-up" loading="lazy" className="w-full aspect-square object-cover" />
+            <img src={snooker1} alt="Snooker lounge with bar and pool table" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover" />
+            <img src={snooker2} alt="Pool table and bar area" loading="lazy" className="w-full aspect-square object-cover" />
+            <img src={snooker3} alt="Snooker table close-up" loading="lazy" className="w-full aspect-square object-cover" />
           </div>
         </div>
       </section>
@@ -264,7 +264,7 @@ function Index() {
         <div className="container-luxe">
           <SectionHeader eyebrow="Gallery" title="A glimpse of our world" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[peaceExterior.url, peaceRoom1.url, peaceRoom3.url, peaceRoom5.url, peaceRoom6.url, peaceRoom2.url, peaceRoom4.url, peaceBathroom.url].map((src, i) => (
+            {[peaceExterior, peaceRoom1, peaceRoom3, peaceRoom5, peaceRoom6, peaceRoom2, peaceRoom4, peaceBathroom].map((src, i) => (
               <div key={i} className={`overflow-hidden ${i % 5 === 0 ? "row-span-2 aspect-[1/2]" : "aspect-square"}`}>
                 <img src={src} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
               </div>
