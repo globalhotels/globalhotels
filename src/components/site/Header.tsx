@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoAsset from "@/assets/logo.png";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -34,7 +34,7 @@ export function Header() {
     >
       <div className="container-luxe flex items-center justify-between h-18 py-4">
         <Link to="/" className="flex items-center gap-2 group" onClick={() => setOpen(false)}>
-          <img src={logoAsset.url} alt="Global Hotels Nigeria" className="w-10 h-10 object-contain" />
+          <img src={logoAsset} alt="Global Hotels Nigeria" className="w-10 h-10 object-contain" />
           <div className="leading-tight">
             <div className="font-serif text-white text-lg tracking-wide">Global Hotels</div>
             <div className="text-[10px] text-gold tracking-[0.25em] uppercase">Nigeria</div>
