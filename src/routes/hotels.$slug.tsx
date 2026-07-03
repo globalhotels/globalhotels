@@ -9,58 +9,58 @@ import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
-import house5Exterior from "@/assets/house5-exterior.jpg.asset.json";
-import house5Driveway from "@/assets/house5-driveway.jpg.asset.json";
-import house5Driveway2 from "@/assets/house5-driveway-2.jpg.asset.json";
-import house5Room1 from "@/assets/house5-room-1.jpg.asset.json";
-import house5Room2 from "@/assets/house5-room-2.jpg.asset.json";
-import house5Lounge from "@/assets/house5-lounge.jpg.asset.json";
-import mercyExterior from "@/assets/mercy-exterior.jpg.asset.json";
-import mercyRoom1 from "@/assets/mercy-room-1.jpg.asset.json";
-import mercyRoom2 from "@/assets/mercy-room-2.jpg.asset.json";
-import mercyRoom3 from "@/assets/mercy-room-3.jpg.asset.json";
-import mercyHallway from "@/assets/mercy-hallway.jpg.asset.json";
-import mercyDriveway from "@/assets/mercy-driveway.jpg.asset.json";
-import peaceExterior from "@/assets/peace-exterior.jpg.asset.json";
-import peaceRoom1 from "@/assets/peace-room-1.jpg.asset.json";
-import peaceRoom2 from "@/assets/peace-room-2.jpg.asset.json";
-import peaceRoom3 from "@/assets/peace-room-3.jpg.asset.json";
-import peaceRoom4 from "@/assets/peace-room-4.jpg.asset.json";
-import peaceRoom5 from "@/assets/peace-room-5.jpg.asset.json";
-import peaceRoom6 from "@/assets/peace-room-6.jpg.asset.json";
-import peaceBathroom from "@/assets/peace-bathroom.jpg.asset.json";
+import house5Exterior from "@/assets/house5-exterior.jpg";
+import house5Driveway from "@/assets/house5-driveway.jpg";
+import house5Driveway2 from "@/assets/house5-driveway-2.jpg";
+import house5Room1 from "@/assets/house5-room-1.jpg";
+import house5Room2 from "@/assets/house5-room-2.jpg";
+import house5Lounge from "@/assets/house5-lounge.jpg";
+import mercyExterior from "@/assets/mercy-exterior.jpg";
+import mercyRoom1 from "@/assets/mercy-room-1.jpg";
+import mercyRoom2 from "@/assets/mercy-room-2.jpg";
+import mercyRoom3 from "@/assets/mercy-room-3.jpg";
+import mercyHallway from "@/assets/mercy-hallway.jpg";
+import mercyDriveway from "@/assets/mercy-driveway.jpg";
+import peaceExterior from "@/assets/peace-exterior.jpg";
+import peaceRoom1 from "@/assets/peace-room-1.jpg";
+import peaceRoom2 from "@/assets/peace-room-2.jpg";
+import peaceRoom3 from "@/assets/peace-room-3.jpg";
+import peaceRoom4 from "@/assets/peace-room-4.jpg";
+import peaceRoom5 from "@/assets/peace-room-5.jpg";
+import peaceRoom6 from "@/assets/peace-room-6.jpg";
+import peaceBathroom from "@/assets/peace-bathroom.jpg";
 
 const IMAGES: Record<string, string> = {
-  "house-5": house5Room1.url,
-  "mercy-haven": mercyExterior.url,
-  "peace-vil": peaceExterior.url,
+  "house-5": house5Room1,
+  "mercy-haven": mercyExterior,
+  "peace-vil": peaceExterior,
 };
 
 const GALLERIES: Record<string, string[]> = {
-  "peace-vil": [peaceRoom1.url, peaceRoom3.url, peaceRoom5.url, peaceRoom6.url, peaceRoom2.url, peaceRoom4.url, peaceBathroom.url, peaceExterior.url],
-  "house-5": [house5Room1.url, house5Room2.url, house5Lounge.url, house5Driveway.url, house5Driveway2.url, house5Exterior.url],
-  "mercy-haven": [mercyRoom1.url, mercyRoom2.url, mercyRoom3.url, mercyExterior.url, mercyHallway.url, mercyDriveway.url],
+  "peace-vil": [peaceRoom1, peaceRoom3, peaceRoom5, peaceRoom6, peaceRoom2, peaceRoom4, peaceBathroom, peaceExterior],
+  "house-5": [house5Room1, house5Room2, house5Lounge, house5Driveway, house5Driveway2, house5Exterior],
+  "mercy-haven": [mercyRoom1, mercyRoom2, mercyRoom3, mercyExterior, mercyHallway, mercyDriveway],
 };
 
 type Room = { name: string; from: number; beds: string; desc: string; image: string };
 
 const ROOMS_BY_HOTEL: Record<string, Room[]> = {
   "peace-vil": [
-    { name: "Economy Single", from: 25000, beds: "1 Single", desc: "Comfortable single room ideal for solo travellers.", image: peaceRoom1.url },
-    { name: "Standard Double", from: 30000, beds: "1 Double", desc: "Well-appointed double room with all essentials.", image: peaceRoom2.url },
-    { name: "Deluxe Double", from: 35000, beds: "1 Double", desc: "Spacious deluxe double with elevated finishes.", image: peaceRoom3.url },
-    { name: "Kings Studio", from: 50000, beds: "1 King", desc: "Premium studio with king bed and lounge area.", image: peaceRoom5.url },
+    { name: "Economy Single", from: 25000, beds: "1 Single", desc: "Comfortable single room ideal for solo travellers.", image: peaceRoom1 },
+    { name: "Standard Double", from: 30000, beds: "1 Double", desc: "Well-appointed double room with all essentials.", image: peaceRoom2 },
+    { name: "Deluxe Double", from: 35000, beds: "1 Double", desc: "Spacious deluxe double with elevated finishes.", image: peaceRoom3 },
+    { name: "Kings Studio", from: 50000, beds: "1 King", desc: "Premium studio with king bed and lounge area.", image: peaceRoom5 },
   ],
   "house-5": [
-    { name: "Classic Single", from: 20000, beds: "1 Single", desc: "Cozy classic room with everything you need.", image: house5Room1.url },
-    { name: "Standard Room", from: 23500, beds: "1 Queen", desc: "Modern standard room with premium comforts.", image: house5Room2.url },
-    { name: "Executive", from: 28500, beds: "1 King", desc: "Executive room with lounge access and extra space.", image: house5Lounge.url },
+    { name: "Classic Single", from: 20000, beds: "1 Single", desc: "Cozy classic room with everything you need.", image: house5Room1 },
+    { name: "Standard Room", from: 23500, beds: "1 Queen", desc: "Modern standard room with premium comforts.", image: house5Room2 },
+    { name: "Executive", from: 28500, beds: "1 King", desc: "Executive room with lounge access and extra space.", image: house5Lounge },
   ],
   "mercy-haven": [
-    { name: "Single", from: 19000, beds: "1 Single", desc: "Warm, welcoming single room.", image: mercyRoom1.url },
-    { name: "Standard", from: 20000, beds: "1 Queen", desc: "Refined standard room with thoughtful touches.", image: mercyRoom2.url },
-    { name: "Deluxe", from: 22000, beds: "1 Queen", desc: "Deluxe room with elegant finishes.", image: mercyRoom3.url },
-    { name: "Executive", from: 22000, beds: "1 King", desc: "Spacious executive room for an elevated stay.", image: mercyHallway.url },
+    { name: "Single", from: 19000, beds: "1 Single", desc: "Warm, welcoming single room.", image: mercyRoom1 },
+    { name: "Standard", from: 20000, beds: "1 Queen", desc: "Refined standard room with thoughtful touches.", image: mercyRoom2 },
+    { name: "Deluxe", from: 22000, beds: "1 Queen", desc: "Deluxe room with elegant finishes.", image: mercyRoom3 },
+    { name: "Executive", from: 22000, beds: "1 King", desc: "Spacious executive room for an elevated stay.", image: mercyHallway },
   ],
 };
 
