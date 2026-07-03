@@ -6,7 +6,7 @@ export const SITE = {
   phone: "+2348035473581",
   phoneDisplay: "+234 803 547 3581",
   whatsapp: "2348035473581",
-  email: "reservations@globalhotelsng.com",
+  email: "booking@globalhotels.ng",
 };
 
 export const HOTELS = [
