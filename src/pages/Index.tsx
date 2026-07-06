@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Award, Coffee, MapPin, Phone, ShieldCheck, Sparkles, Star, Trophy, Users, Utensils, Wifi } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { HeroSlider } from "@/components/site/HeroSlider";
@@ -22,19 +21,7 @@ import peaceBathroom from "@/assets/peace-bathroom.jpg";
 const hero3Url = peaceRoom3;
 const hero2Url = peaceRoom1;
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Global Hotels Nigeria — Comfort, Hospitality & Affordable Luxury" },
-      { name: "description", content: "Three premium hotels — House 5, Mercy Haven, Peace Vil — in Ibara GRA, Abeokuta. Book your luxury stay today." },
-      { property: "og:title", content: "Global Hotels Nigeria — Luxury Stays in Abeokuta" },
-      { property: "og:description", content: "Premium hospitality in Ibara GRA, Abeokuta. Three distinguished hotels under one umbrella." },
-    ],
-  }),
-  component: Index,
-});
-
-function Index() {
+export default function Index() {
   return (
     <SiteLayout>
       {/* Hero */}
