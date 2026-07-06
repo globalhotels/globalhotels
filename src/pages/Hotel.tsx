@@ -1,9 +1,8 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Check, MapPin, Phone, Star } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { BookingForm } from "@/components/site/BookingForm";
 import { SectionHeader } from "@/components/site/SectionHeader";
-import { Link } from "@tanstack/react-router";
+import { Link, useParams } from "react-router-dom";
 import { HOTELS, SITE } from "@/lib/site";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -70,43 +69,19 @@ const DEFAULT_ROOMS: Room[] = [
   { name: "Executive Suite", from: 95000, beds: "1 King + Lounge", desc: "Suite with separate lounge and bathtub.", image: g3 },
 ];
 
-export const Route = createFileRoute("/hotels/$slug")({
-  loader: ({ params }) => {
-    const hotel = HOTELS.find((h) => h.slug === params.slug);
-    if (!hotel) throw notFound();
-    return { hotel };
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.hotel.name} — Global Hotels Nigeria` },
-          { name: "description", content: loaderData.hotel.description },
-          { property: "og:title", content: `${loaderData.hotel.name} — Global Hotels Nigeria` },
-          { property: "og:description", content: loaderData.hotel.description },
-        ]
-      : [],
-  }),
-  notFoundComponent: () => (
-    <SiteLayout>
-      <div className="container-luxe py-40 text-center">
-        <h1 className="text-4xl mb-4">Hotel not found</h1>
-        <Link to="/" className="text-gold underline">Back home</Link>
-      </div>
-    </SiteLayout>
-  ),
-  errorComponent: ({ error }) => (
-    <SiteLayout>
-      <div className="container-luxe py-40 text-center">
-        <h1 className="text-3xl mb-4">Something went wrong</h1>
-        <p className="text-muted-foreground">{error.message}</p>
-      </div>
-    </SiteLayout>
-  ),
-  component: HotelPage,
-});
-
-function HotelPage() {
-  const { hotel } = Route.useLoaderData();
+export default function HotelPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const hotel = HOTELS.find((h) => h.slug === slug);
+  if (!hotel) {
+    return (
+      <SiteLayout>
+        <div className="container-luxe py-40 text-center">
+          <h1 className="text-4xl mb-4">Hotel not found</h1>
+          <Link to="/" className="text-gold underline">Back home</Link>
+        </div>
+      </SiteLayout>
+    );
+  }
   return (
     <SiteLayout>
       <section className="relative h-[70vh] min-h-[520px] flex items-end pb-16 md:pb-24">

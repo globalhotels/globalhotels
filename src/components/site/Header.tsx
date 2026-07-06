@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -43,15 +43,16 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-8">
           {NAV.map((item) => (
-            <Link
+            <NavLink
               key={item.to}
               to={item.to}
-              className="text-sm text-white/80 hover:text-gold transition-colors tracking-wide"
-              activeProps={{ className: "text-gold" }}
-              activeOptions={{ exact: item.to === "/" }}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `text-sm hover:text-gold transition-colors tracking-wide ${isActive ? "text-gold" : "text-white/80"}`
+              }
             >
               {item.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -84,15 +85,16 @@ export function Header() {
         <div className="lg:hidden bg-onyx border-t border-white/5 animate-fade-in">
           <nav className="container-luxe py-6 flex flex-col gap-1">
             {NAV.map((item) => (
-              <Link
+              <NavLink
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="py-3 text-white/90 hover:text-gold border-b border-white/5"
-                activeProps={{ className: "text-gold" }}
+                className={({ isActive }) =>
+                  `py-3 hover:text-gold border-b border-white/5 ${isActive ? "text-gold" : "text-white/90"}`
+                }
               >
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
             <Link
               to="/contact"

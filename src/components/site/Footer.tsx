@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Facebook, Instagram, Twitter, MapPin, Phone, Mail } from "lucide-react";
 import { SITE, HOTELS } from "@/lib/site";
 
@@ -39,7 +39,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm">
             {HOTELS.map((h) => (
               <li key={h.slug}>
-                <Link to="/hotels/$slug" params={{ slug: h.slug }} className="hover:text-gold transition">
+                <Link to={`/hotels/${h.slug}`} className="hover:text-gold transition">
                   {h.name}
                 </Link>
               </li>

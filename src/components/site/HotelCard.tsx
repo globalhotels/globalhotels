@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Hotel } from "@/lib/site";
 import house5Room1 from "@/assets/house5-room-1.jpg";
@@ -38,8 +38,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
         </ul>
         <div className="flex gap-3 mt-auto">
           <Link
-            to="/hotels/$slug"
-            params={{ slug: hotel.slug }}
+            to={`/hotels/${hotel.slug}`}
             className="flex-1 px-4 py-3 border border-foreground/15 hover:border-gold hover:text-gold text-sm tracking-wide text-center transition flex items-center justify-center gap-1"
           >
             View Hotel <ArrowUpRight className="w-4 h-4" />
