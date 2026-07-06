@@ -1,16 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import hero3 from "@/assets/hero-3.jpg";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Global Hotels Nigeria" },
-      { name: "description", content: "Three distinguished hotels under one umbrella in Ibara GRA, Abeokuta." },
-    ],
-  }),
-  component: () => (
+export default function About() {
+  return (
     <SiteLayout>
       <section className="pt-40 pb-20 md:pb-28">
         <div className="container-luxe max-w-4xl">
@@ -49,5 +43,5 @@ export const Route = createFileRoute("/about")({
         </div>
       </section>
     </SiteLayout>
-  ),
-});
+  );
+}
