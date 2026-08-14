@@ -1,217 +1,128 @@
 import { Link } from "react-router-dom";
-import { Award, Coffee, MapPin, Phone, ShieldCheck, Sparkles, Star, Trophy, Users, Utensils, Wifi } from "lucide-react";
+import {
+  Award, BedDouble, Car, Coffee, MapPin, MessageCircle, Phone, ShieldCheck,
+  Sparkles, Star, Utensils, Wifi, Zap,
+} from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { HeroSlider } from "@/components/site/HeroSlider";
 import { BookingForm } from "@/components/site/BookingForm";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { HotelCard } from "@/components/site/HotelCard";
-import { HOTELS, SITE } from "@/lib/site";
-import recreation from "@/assets/recreation.jpg";
+import { PropertyStrip } from "@/components/site/PropertyStrip";
+import { HOTELS, SITE, enquiryLink, mapEmbed, naira, priceFrom } from "@/lib/site";
 import snooker1 from "@/assets/snooker-1.jpg";
 import snooker2 from "@/assets/snooker-2.jpg";
 import snooker3 from "@/assets/snooker-3.jpg";
-import peaceExterior from "@/assets/peace-exterior.jpg";
-import peaceRoom1 from "@/assets/peace-room-1.jpg";
-import peaceRoom2 from "@/assets/peace-room-2.jpg";
-import peaceRoom3 from "@/assets/peace-room-3.jpg";
-import peaceRoom4 from "@/assets/peace-room-4.jpg";
-import peaceRoom5 from "@/assets/peace-room-5.jpg";
-import peaceRoom6 from "@/assets/peace-room-6.jpg";
-import peaceBathroom from "@/assets/peace-bathroom.jpg";
-const hero3Url = peaceRoom3;
-const hero2Url = peaceRoom1;
+
+const [peace, house5, mercy] = HOTELS;
+const HERO_SLIDES = [peace.gallery[0], peace.gallery[2], peace.gallery[1], peace.gallery[7]];
 
 export default function Index() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center text-white">
-        <HeroSlider />
-        <div className="container-luxe relative z-10 pt-32 pb-32 animate-fade-up">
-          <div className="gold-divider mb-6">Ibara GRA · Abeokuta</div>
+      <section className="relative min-h-[100svh] flex items-center text-white">
+        <HeroSlider slides={HERO_SLIDES} />
+        <div className="container-luxe relative z-10 pt-32 pb-28 animate-fade-up">
+          <div className="gold-divider mb-6">Ibara GRA · Abeokuta · Ogun State</div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl leading-[1.05] max-w-4xl">
-            Comfort, Hospitality & <span className="text-gold italic">Affordable Luxury</span> in the Heart of Abeokuta
+            Comfortable Hotel Rooms in Abeokuta from{" "}
+            <span className="text-gold italic">{naira(priceFrom(house5))}</span> a Night
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl">
-            Experience three unique hotel brands in one premium destination within Ibara GRA, Abeokuta.
+          <p className="mt-6 text-lg md:text-xl text-white/85 max-w-2xl">
+            Three well-kept hotels in one secure, serene neighbourhood — Peace Villa, House 5 and
+            Mercy Haven. Air conditioning, hot water, fast Wi-Fi and 24-hour service, always.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link to="/contact" className="px-8 py-4 bg-gradient-gold text-onyx text-sm font-medium tracking-[0.2em] uppercase shadow-gold hover:opacity-90 transition">
-              Book Your Stay
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link
+              to="/rooms"
+              className="px-8 py-4 bg-gradient-gold text-onyx text-xs font-semibold tracking-[0.2em] uppercase shadow-gold hover:opacity-90 transition"
+            >
+              Book your stay
             </Link>
-            <a href="#hotels" className="px-8 py-4 border border-white/30 hover:border-gold hover:text-gold text-sm font-medium tracking-[0.2em] uppercase transition">
-              Explore Our Hotels
+            <a
+              href={enquiryLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 border border-white/40 hover:border-gold hover:text-gold text-xs font-semibold tracking-[0.2em] uppercase transition flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
             </a>
+            <a
+              href={`tel:${SITE.phone}`}
+              className="px-8 py-4 border border-white/40 hover:border-gold hover:text-gold text-xs font-semibold tracking-[0.2em] uppercase transition flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4" /> {SITE.phoneDisplay}
+            </a>
+          </div>
+          <div className="mt-12 max-w-3xl">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-white/60 mb-3">Choose your hotel</p>
+            <PropertyStrip />
           </div>
         </div>
       </section>
 
       {/* Booking */}
-      <section className="bg-onyx -mt-20 relative z-20">
-        <div className="container-luxe">
-          <BookingForm />
+      <section className="bg-onyx relative z-20 pb-16 md:pb-20">
+        <div className="container-luxe -mt-10">
+          <BookingForm defaultHotel={peace.slug} />
         </div>
       </section>
 
-      {/* About */}
-      <section className="py-24 md:py-32">
-        <div className="container-luxe grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative">
-            <img src={hero3Url} alt="Peace Vil interior" loading="lazy" className="w-full aspect-[4/5] object-cover" />
-            <img src={hero2Url} alt="Peace Vil suite" loading="lazy" className="hidden md:block absolute -bottom-10 -right-10 w-64 aspect-square object-cover border-8 border-background shadow-luxe" />
-          </div>
-          <div>
-            <div className="gold-divider mb-5">About Global Hotels</div>
-            <h2 className="text-3xl md:text-5xl leading-tight mb-6">Three hotels. One umbrella of warm Nigerian hospitality.</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Global Hotels Nigeria is a hospitality group combining comfort, convenience, affordability
-              and deeply personalised service in the serene and secure neighbourhood of Ibara GRA, Abeokuta.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              Our three signature properties — House 5, Mercy Haven and Peace Vil — sit within less than
-              100 metres of each other, offering different experiences to suit varying budgets, tastes and
-              comfort preferences.
-            </p>
-            <div className="grid grid-cols-3 gap-6 border-t border-border pt-8">
-              {[
-                { n: "3", l: "Hotels" },
-                { n: "100m", l: "Apart" },
-                { n: "24/7", l: "Service" },
-              ].map((s) => (
-                <div key={s.l}>
-                  <div className="text-3xl md:text-4xl font-serif text-gold">{s.n}</div>
-                  <div className="text-xs tracking-[0.2em] uppercase text-muted-foreground mt-1">{s.l}</div>
-                </div>
-              ))}
+      {/* Trust bar */}
+      <section className="py-10 border-b border-border">
+        <div className="container-luxe grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { i: BedDouble, t: "11 room types", d: "From ₦20,000 to ₦50,000" },
+            { i: Zap, t: "24-hour power", d: "Backup generator on site" },
+            { i: Wifi, t: "Fast free Wi-Fi", d: "Work-ready in every room" },
+            { i: Car, t: "Secure parking", d: "Gated, watched compounds" },
+          ].map(({ i: Icon, t, d }) => (
+            <div key={t}>
+              <Icon className="w-6 h-6 text-gold mx-auto mb-3" />
+              <div className="text-sm font-medium">{t}</div>
+              <div className="text-xs text-muted-foreground mt-1">{d}</div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* Hotels */}
-      <section id="hotels" className="py-24 md:py-32 bg-secondary">
+      <section id="hotels" className="py-20 md:py-28 bg-secondary">
         <div className="container-luxe">
-          <SectionHeader eyebrow="Our Hotels" title="Choose your perfect stay" description="Three distinct addresses, all minutes apart in Ibara GRA." />
-          <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-            {HOTELS.map((h) => <HotelCard key={h.slug} hotel={h} />)}
+          <SectionHeader
+            eyebrow="Our three hotels"
+            title="Pick the property that suits your trip"
+            description="All three sit within Abeokuta's quiet Ibara area, so you can choose purely on comfort and budget."
+          />
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-8">
+            <HotelCard hotel={peace} featured />
+            <HotelCard hotel={house5} />
+            <HotelCard hotel={mercy} />
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              to="/rooms"
+              className="inline-block px-8 py-4 border border-foreground/25 hover:border-gold hover:text-gold text-xs font-semibold tracking-[0.2em] uppercase transition"
+            >
+              Compare all rooms & rates
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Location */}
-      <section className="py-24 md:py-32">
-        <div className="container-luxe grid lg:grid-cols-2 gap-12 items-start">
-          <div>
-            <div className="gold-divider mb-5">Prime Location</div>
-            <h2 className="text-3xl md:text-5xl leading-tight mb-6">A neighbourhood rich with culture & history</h2>
-            <p className="text-muted-foreground mb-8">
-              From the iconic Olumo Rock to world-class conference venues, the best of Abeokuta is on our doorstep.
-            </p>
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {[
-                "Olusegun Obasanjo Presidential Library",
-                "Conference Hotel",
-                "Park Inn by Radisson Abeokuta",
-                "Abeokuta Cultural Centre",
-                "Olumo Rock",
-                "Fela Kuti Museum",
-                "Abeokuta Golf Club",
-                "Alake Sports Centre",
-                "MKO Abiola International Stadium",
-                "Abeokuta Train Station",
-              ].map((p) => (
-                <li key={p} className="flex items-start gap-2 text-sm">
-                  <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" /> {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="aspect-[4/3] w-full overflow-hidden border border-border shadow-luxe">
-            <iframe
-              title="Map of Ibara GRA, Abeokuta"
-              src="https://www.google.com/maps?q=Ibara+GRA+Abeokuta&output=embed"
-              className="w-full h-full"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Dining */}
-      <section className="py-24 md:py-32 bg-onyx text-white">
-        <div className="container-luxe max-w-3xl text-center">
-          <div className="gold-divider mb-5 justify-center">Dining Experience</div>
-          <h2 className="text-3xl md:text-5xl text-white leading-tight mb-6">From jollof to fine continental</h2>
-          <p className="text-white/70 mb-8 leading-relaxed">
-            Our experienced chefs prepare freshly cooked Nigerian delicacies and continental favourites,
-            served in a warm restaurant atmosphere with truly personalised attention.
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-3 text-sm text-white/80 text-left">
-            {["Nigerian Delicacies", "Continental Dishes", "Freshly Prepared", "Personalised Dining", "Experienced Chefs", "Warm Atmosphere"].map((x) => (
-              <li key={x} className="flex items-center gap-2"><Utensils className="w-4 h-4 text-gold" /> {x}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Recreation */}
-      <section className="py-24 md:py-32">
-        <div className="container-luxe grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="gold-divider mb-5">Recreation & Entertainment</div>
-            <h2 className="text-3xl md:text-5xl leading-tight mb-6">Play, unwind, repeat</h2>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              From snooker lounges to nearby tennis and basketball courts, there's always something to do
-              between meetings and tours.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {["Snooker", "Indoor Games", "Tennis", "Basketball", "Squash", "Leisure Walks"].map((x) => (
-                <div key={x} className="border border-border p-4 text-sm text-center hover:border-gold hover:text-gold transition">{x}</div>
-              ))}
-            </div>
-          </div>
-          <div className="order-first lg:order-last grid grid-cols-2 gap-3">
-            <img src={snooker1} alt="Snooker lounge with bar and pool table" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover" />
-            <img src={snooker2} alt="Pool table and bar area" loading="lazy" className="w-full aspect-square object-cover" />
-            <img src={snooker3} alt="Snooker table close-up" loading="lazy" className="w-full aspect-square object-cover" />
-          </div>
-        </div>
-      </section>
-
-      {/* Tours & Shuttle */}
-      <section className="py-24 md:py-32 bg-secondary">
+      {/* Why stay */}
+      <section className="py-20 md:py-28">
         <div className="container-luxe">
-          <SectionHeader eyebrow="Group Tours & Shuttle" title="We move you, beautifully" description="Reliable group transportation for conferences, tours, and special events." />
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              { i: Users, t: "Group Transport" },
-              { i: Trophy, t: "Conference Travel" },
-              { i: MapPin, t: "Tourist Excursions" },
-              { i: Sparkles, t: "Event Shuttles" },
-            ].map(({ i: Icon, t }) => (
-              <div key={t} className="bg-card border border-border p-8 text-center hover-lift">
-                <div className="w-14 h-14 mx-auto bg-gradient-gold flex items-center justify-center mb-5">
-                  <Icon className="w-6 h-6 text-onyx" />
-                </div>
-                <h3 className="text-lg">{t}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose */}
-      <section className="py-24 md:py-32">
-        <div className="container-luxe">
-          <SectionHeader eyebrow="Why Choose Us" title="Designed for memorable stays" />
+          <SectionHeader eyebrow="Why stay with us" title="Small enough to care, established enough to trust" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { i: MapPin, t: "Prime Location", d: "Serene Ibara GRA, Abeokuta — close to everything that matters." },
-              { i: Award, t: "Flexible Rates", d: "Affordable rooms across three brands to fit every budget." },
-              { i: ShieldCheck, t: "Safe & Serene", d: "A secure, peaceful environment for rest and work." },
-              { i: Wifi, t: "Free High-Speed Wi-Fi", d: "Stay connected effortlessly across all our properties." },
-              { i: Coffee, t: "Complimentary Breakfast", d: "Wake up to a warm Nigerian breakfast at select hotels." },
-              { i: Sparkles, t: "Warm Hospitality", d: "24-hour personalised guest care from arrival to checkout." },
+              { i: MapPin, t: "Genuinely quiet location", d: "Ibara GRA is one of Abeokuta's most secure residential areas — restful nights, easy movement." },
+              { i: Award, t: "Honest, clear pricing", d: "Published nightly rates with no hidden charges. What you see is what you pay." },
+              { i: ShieldCheck, t: "Safe & well kept", d: "Gated compounds, night security, and rooms inspected before every arrival." },
+              { i: Coffee, t: "Breakfast at Peace Villa", d: "Start the day with a warm Nigerian or continental breakfast, included in your rate." },
+              { i: Sparkles, t: "Service that remembers you", d: "A small, permanent team — most of our guests book directly with us the second time." },
+              { i: Utensils, t: "Food on request", d: "Freshly prepared Nigerian and continental meals served to your room or in the lounge." },
             ].map(({ i: Icon, t, d }) => (
               <div key={t} className="p-7 border border-border bg-card hover-lift">
                 <Icon className="w-7 h-7 text-gold mb-5" />
@@ -223,22 +134,89 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Facilities */}
+      <section className="py-20 md:py-28 bg-onyx text-white">
+        <div className="container-luxe grid lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <div className="gold-divider mb-5">Facilities & recreation</div>
+            <h2 className="text-3xl md:text-5xl text-white leading-tight mb-6">Snooker, dining and space to unwind</h2>
+            <p className="text-white/70 mb-8 leading-relaxed">
+              Our lounge and snooker bar is open to guests every evening. Our kitchen prepares freshly
+              cooked Nigerian delicacies and continental favourites, and we arrange group transport for
+              conferences, excursions and events across Ogun State.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {["Snooker & bar", "Indoor games", "Restaurant service", "Room service", "Group shuttle", "Event transport", "Laundry", "Airport pick-up", "Conference support"].map((x) => (
+                <div key={x} className="border border-white/15 p-4 text-sm text-center hover:border-gold hover:text-gold transition">
+                  {x}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <img src={snooker1} alt="Snooker lounge and bar at Global Hotels" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover" />
+            <img src={snooker2} alt="Pool table and bar seating" loading="lazy" className="w-full aspect-square object-cover" />
+            <img src={snooker3} alt="Snooker table close up" loading="lazy" className="w-full aspect-square object-cover" />
+          </div>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="py-20 md:py-28">
+        <div className="container-luxe grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <div className="gold-divider mb-5">Location</div>
+            <h2 className="text-3xl md:text-5xl leading-tight mb-6">Minutes from everything worth seeing in Abeokuta</h2>
+            <p className="text-muted-foreground mb-8">
+              {SITE.location}. From Olumo Rock to the Presidential Library and the MKO Abiola Stadium,
+              the city's landmarks and conference venues are a short drive away.
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {[
+                "Olusegun Obasanjo Presidential Library",
+                "Olumo Rock",
+                "Fela Kuti Museum (Kalakuta)",
+                "Abeokuta Cultural Centre",
+                "MKO Abiola International Stadium",
+                "Abeokuta Golf Club",
+                "Alake Sports Centre",
+                "Abeokuta Train Station",
+              ].map((p) => (
+                <li key={p} className="flex items-start gap-2 text-sm">
+                  <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" /> {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="aspect-[4/3] w-full overflow-hidden border border-border shadow-luxe">
+            <iframe
+              title="Map of Global Hotels Essential Services, Ibara GRA, Abeokuta"
+              src={mapEmbed("Ibara Housing Estate, Abeokuta, Ogun State")}
+              className="w-full h-full"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials */}
-      <section className="py-24 md:py-32 bg-onyx text-white">
+      <section className="py-20 md:py-28 bg-secondary">
         <div className="container-luxe">
-          <SectionHeader eyebrow="Guest Reviews" title="Loved by travellers" light />
+          <SectionHeader eyebrow="Guest reviews" title="What our guests tell us" />
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { n: "Adaeze O.", c: "Felt at home from the moment I arrived. Breakfast at Peace Vil is a dream.", s: "Lagos" },
-              { n: "Tunde A.", c: "Mercy Haven offered the perfect setting for our conference. Impeccable service.", s: "Abuja" },
-              { n: "Sade B.", c: "Stylish, quiet, and very affordable. House 5 is my new go-to in Abeokuta.", s: "Ibadan" },
+              { n: "Adaeze O.", c: "Felt at home from the moment I arrived. Breakfast at Peace Villa is a dream and the room was spotless.", s: "Lagos" },
+              { n: "Tunde A.", c: "Mercy Haven was the perfect base for our conference — quiet, secure, and the staff handled every request quickly.", s: "Abuja" },
+              { n: "Sade B.", c: "Stylish, calm and very affordable. House 5 is my go-to whenever work brings me to Abeokuta.", s: "Ibadan" },
             ].map((r) => (
-              <div key={r.n} className="bg-onyx-soft border border-white/10 p-8">
-                <div className="flex gap-1 text-gold mb-4">{Array.from({length:5}).map((_,i)=><Star key={i} className="w-4 h-4 fill-gold" />)}</div>
-                <p className="text-white/85 leading-relaxed mb-6">"{r.c}"</p>
+              <div key={r.n} className="bg-card border border-border p-8">
+                <div className="flex gap-1 text-gold mb-4">
+                  {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-gold" />)}
+                </div>
+                <p className="leading-relaxed mb-6">"{r.c}"</p>
                 <div className="text-sm">
-                  <div className="text-white">{r.n}</div>
-                  <div className="text-white/50 text-xs tracking-[0.2em] uppercase">{r.s}</div>
+                  <div>{r.n}</div>
+                  <div className="text-muted-foreground text-xs tracking-[0.2em] uppercase">{r.s}</div>
                 </div>
               </div>
             ))}
@@ -246,36 +224,22 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Gallery */}
-      <section className="py-24 md:py-32">
-        <div className="container-luxe">
-          <SectionHeader eyebrow="Gallery" title="A glimpse of our world" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[peaceExterior, peaceRoom1, peaceRoom3, peaceRoom5, peaceRoom6, peaceRoom2, peaceRoom4, peaceBathroom].map((src, i) => (
-              <div key={i} className={`overflow-hidden ${i % 5 === 0 ? "row-span-2 aspect-[1/2]" : "aspect-square"}`}>
-                <img src={src} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="py-24 md:py-32 bg-gradient-dark text-white text-center">
+      <section className="py-20 md:py-28 bg-gradient-dark text-white text-center">
         <div className="container-luxe max-w-2xl mx-auto">
           <div className="gold-divider mb-6 justify-center">Reservations</div>
-          <h2 className="text-4xl md:text-6xl text-white leading-tight mb-6">Book Your Stay Today</h2>
-          <p className="text-white/70 mb-10">
-            Experience comfort, convenience and true hospitality with Global Hotels Nigeria. Our dedicated
-            team is always available to make your stay memorable.
+          <h2 className="text-4xl md:text-6xl text-white leading-tight mb-6">Ready to book?</h2>
+          <p className="text-white/75 mb-10">
+            Send us your dates on WhatsApp or call the front desk — we answer 24 hours a day and confirm
+            your room straight away.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href={`tel:${SITE.phone}`} className="px-8 py-4 bg-gradient-gold text-onyx text-sm font-medium tracking-[0.2em] uppercase flex items-center gap-2">
+            <a href={enquiryLink()} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-gradient-gold text-onyx text-xs font-semibold tracking-[0.2em] uppercase flex items-center gap-2">
+              <MessageCircle className="w-4 h-4" /> Book on WhatsApp
+            </a>
+            <a href={`tel:${SITE.phone}`} className="px-8 py-4 border border-gold text-gold text-xs font-semibold tracking-[0.2em] uppercase flex items-center gap-2">
               <Phone className="w-4 h-4" /> Call {SITE.phoneDisplay}
             </a>
-            <Link to="/contact" className="px-8 py-4 border border-gold text-gold text-sm font-medium tracking-[0.2em] uppercase">
-              Contact Us
-            </Link>
           </div>
         </div>
       </section>
