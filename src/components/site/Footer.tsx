@@ -13,7 +13,7 @@ export function Footer() {
             </div>
             <div className="leading-tight">
               <div className="font-serif text-white text-lg">Global Hotels</div>
-              <div className="text-[10px] text-gold tracking-[0.25em] uppercase">Nigeria</div>
+              <div className="text-[9px] text-gold tracking-[0.22em] uppercase">Essential Services</div>
             </div>
           </div>
           <p className="text-sm leading-relaxed">
@@ -53,7 +53,7 @@ export function Footer() {
             <li><Link to="/" className="hover:text-gold transition">Home</Link></li>
             <li><Link to="/about" className="hover:text-gold transition">About</Link></li>
             <li><Link to="/contact" className="hover:text-gold transition">Contact</Link></li>
-            <li><Link to="/contact" className="hover:text-gold transition">Book a Stay</Link></li>
+            <li><Link to="/rooms" className="hover:text-gold transition">Rooms &amp; Rates</Link></li>
           </ul>
         </div>
 
