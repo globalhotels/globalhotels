@@ -224,7 +224,7 @@ export const HOTELS: Hotel[] = [
         beds: "1 king bed",
         guests: "2 guests",
         features: ["Most spacious at Mercy Haven", "Seating area", "Premium bathroom", "Smart TV", "Free Wi-Fi"],
-        image: mercyHallway,
+        image: mercyRoom3,
       },
     ],
   },

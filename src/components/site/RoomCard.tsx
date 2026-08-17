@@ -11,7 +11,7 @@ export function RoomCard({ room, hotelName }: { room: Room; hotelName: string })
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105"
         />
-        <div className="absolute bottom-0 right-0 bg-onyx/90 px-4 py-2 text-right">
+        <div className="absolute bottom-0 right-0 bg-onyx px-4 py-2 text-right">
           <div className="text-[10px] tracking-[0.2em] uppercase text-gold">Per night</div>
           <div className="font-serif text-xl text-white">{naira(room.price)}</div>
         </div>
