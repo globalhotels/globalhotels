@@ -22,7 +22,11 @@ export function HeroSlider({ slides }: { slides: string[] }) {
           />
         </div>
       ))}
-      <div className="absolute inset-0 bg-onyx/60" />
+      <div className="absolute inset-0 bg-onyx/65" />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(90deg, oklch(0.14 0.03 150 / 0.8) 0%, oklch(0.14 0.03 150 / 0.35) 55%, transparent 100%)" }}
+      />
       <div className="absolute inset-0 bg-gradient-hero" />
     </div>
   );
