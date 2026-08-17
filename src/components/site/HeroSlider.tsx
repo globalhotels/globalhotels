@@ -22,7 +22,8 @@ export function HeroSlider({ slides }: { slides: string[] }) {
           />
         </div>
       ))}
-      <div className="absolute inset-0 bg-onyx/60" />
+      <div className="absolute inset-0 bg-onyx/65" />
+      <div className="absolute inset-0 bg-gradient-to-r from-onyx/80 via-onyx/40 to-transparent" />
       <div className="absolute inset-0 bg-gradient-hero" />
     </div>
   );
