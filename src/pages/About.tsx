@@ -1,45 +1,61 @@
 import { Link } from "react-router-dom";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SectionHeader } from "@/components/site/SectionHeader";
-import hero3 from "@/assets/hero-3.jpg";
+import { PropertyStrip } from "@/components/site/PropertyStrip";
+import { HOTELS, SITE } from "@/lib/site";
 
 export default function About() {
+  const peace = HOTELS[0];
   return (
     <SiteLayout>
-      <section className="pt-40 pb-20 md:pb-28">
+      <section className="pt-36 pb-16 md:pb-20">
         <div className="container-luxe max-w-4xl">
-          <div className="gold-divider mb-5">About Us</div>
-          <h1 className="text-4xl md:text-6xl leading-[1.1]">Warm Nigerian hospitality, three signature addresses.</h1>
+          <div className="gold-divider mb-5">About us</div>
+          <h1 className="text-4xl md:text-6xl leading-[1.1]">
+            Three hotels in Abeokuta, one standard of hospitality.
+          </h1>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            Global Hotels Nigeria is a hospitality group rooted in the serene neighbourhood of Ibara GRA,
-            Abeokuta. Across House 5, Mercy Haven and Peace Vil we offer comfort, convenience,
-            affordability and personalised service that travellers remember.
+            {SITE.name} is a family-run hospitality group in the quiet, secure Ibara area of Abeokuta,
+            Ogun State. Across Peace Villa, House 5 and Mercy Haven we offer clean, comfortable rooms at
+            honest prices — backed by a team that treats every guest personally.
           </p>
         </div>
       </section>
-      <section className="pb-24">
+
+      <section className="pb-20">
         <div className="container-luxe">
-          <img src={hero3} alt="Lobby" className="w-full aspect-[21/9] object-cover" />
+          <img
+            src={peace.gallery[7]}
+            alt="Peace Villa exterior, Abeokuta"
+            className="w-full aspect-[21/9] object-cover"
+          />
         </div>
       </section>
-      <section className="pb-24 md:pb-32">
+
+      <section className="pb-20 md:pb-28">
         <div className="container-luxe grid md:grid-cols-3 gap-8">
           {[
-            { t: "Our Promise", d: "Every guest is welcomed as family. Personalised service from arrival to checkout." },
-            { t: "Our Location", d: "Ibara GRA, Abeokuta — secure, serene and minutes from the city's best attractions." },
-            { t: "Our Range", d: "Three brands, three experiences — there's a Global Hotel for every budget and taste." },
+            { t: "Our promise", d: "Rooms prepared and inspected before every arrival, 24-hour reception, and staff who answer straight away." },
+            { t: "Our location", d: `${SITE.location} — restful, well secured and minutes from Olumo Rock, the Presidential Library and the stadium.` },
+            { t: "Our range", d: "Eleven room types from ₦20,000 to ₦50,000 a night, so there is a comfortable option for every budget." },
           ].map((b) => (
             <div key={b.t} className="border-l-2 border-gold pl-6">
-              <h3 className="text-2xl mb-3">{b.t}</h3>
-              <p className="text-muted-foreground">{b.d}</p>
+              <h2 className="text-2xl mb-3">{b.t}</h2>
+              <p className="text-muted-foreground leading-relaxed">{b.d}</p>
             </div>
           ))}
         </div>
       </section>
-      <section className="py-20 bg-onyx text-white text-center">
+
+      <section className="py-20 bg-onyx text-white">
         <div className="container-luxe">
-          <SectionHeader eyebrow="Visit" title="We'd love to host you" light />
-          <Link to="/contact" className="inline-block px-8 py-4 bg-gradient-gold text-onyx text-sm font-medium tracking-[0.2em] uppercase">Book a Stay</Link>
+          <SectionHeader eyebrow="Our hotels" title="Choose where to stay" light />
+          <PropertyStrip />
+          <div className="mt-12 text-center">
+            <Link to="/rooms" className="inline-block px-8 py-4 bg-gradient-gold text-onyx text-xs font-semibold tracking-[0.2em] uppercase">
+              See all rooms & rates
+            </Link>
+          </div>
         </div>
       </section>
     </SiteLayout>
