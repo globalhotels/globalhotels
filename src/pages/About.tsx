@@ -37,7 +37,7 @@ export default function About() {
           {[
             { t: "Our promise", d: "Rooms prepared and inspected before every arrival, 24-hour reception, and staff who answer straight away." },
             { t: "Our location", d: `${SITE.location} — restful, well secured and minutes from Olumo Rock, the Presidential Library and the stadium.` },
-            { t: "Our range", d: "Eleven room types from ₦20,000 to ₦50,000 a night, so there is a comfortable option for every budget." },
+            { t: "Our range", d: "Eleven room types from ₦20,500 to ₦50,000 a night, so there is a comfortable option for every budget." },
           ].map((b) => (
             <div key={b.t} className="border-l-2 border-gold pl-6">
               <h2 className="text-2xl mb-3">{b.t}</h2>
