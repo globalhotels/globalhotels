@@ -62,61 +62,62 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  /* Warm cream background, deep onyx ink, signature gold */
-  --background: oklch(0.985 0.008 85);
-  --foreground: oklch(0.18 0.015 60);
+  --radius: 0.125rem;
+  /* Navy ink, warm brass accent, soft ivory paper */
+  --background: oklch(0.972 0.008 85);
+  --foreground: oklch(0.22 0.05 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.015 60);
+  --card-foreground: oklch(0.22 0.05 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.015 60);
-  --primary: oklch(0.7 0.22 140);            /* brand green */
-  --primary-foreground: oklch(0.16 0.02 150);
-  --secondary: oklch(0.96 0.02 145);
-  --secondary-foreground: oklch(0.2 0.03 150);
-  --muted: oklch(0.96 0.02 145);
-  --muted-foreground: oklch(0.5 0.03 150);
-  --accent: oklch(0.7 0.22 140);
-  --accent-foreground: oklch(0.16 0.02 150);
-  --destructive: oklch(0.55 0.22 25);
+  --popover-foreground: oklch(0.22 0.05 265);
+  --primary: oklch(0.28 0.07 264);           /* deep navy */
+  --primary-foreground: oklch(0.97 0.008 85);
+  --secondary: oklch(0.945 0.01 85);
+  --secondary-foreground: oklch(0.24 0.06 265);
+  --muted: oklch(0.945 0.01 85);
+  --muted-foreground: oklch(0.5 0.02 265);
+  --accent: oklch(0.72 0.11 85);             /* brass */
+  --accent-foreground: oklch(0.22 0.05 265);
+  --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.02 145);
-  --input: oklch(0.92 0.02 145);
-  --ring: oklch(0.7 0.22 140);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.89 0.012 85);
+  --input: oklch(0.9 0.012 85);
+  --ring: oklch(0.72 0.11 85);
+  --chart-1: oklch(0.28 0.07 264);
+  --chart-2: oklch(0.45 0.08 255);
+  --chart-3: oklch(0.72 0.11 85);
+  --chart-4: oklch(0.83 0.09 88);
+  --chart-5: oklch(0.6 0.04 265);
+  --sidebar: oklch(0.972 0.008 85);
+  --sidebar-foreground: oklch(0.22 0.05 265);
+  --sidebar-primary: oklch(0.28 0.07 264);
+  --sidebar-primary-foreground: oklch(0.97 0.008 85);
+  --sidebar-accent: oklch(0.945 0.01 85);
+  --sidebar-accent-foreground: oklch(0.24 0.06 265);
+  --sidebar-border: oklch(0.89 0.012 85);
+  --sidebar-ring: oklch(0.72 0.11 85);
 
-  /* Brand-specific tokens (named "gold" for legacy class names, mapped to brand green) */
-  --gold: oklch(0.72 0.22 142);
-  --gold-bright: oklch(0.82 0.23 140);
-  --gold-deep: oklch(0.45 0.18 148);
-  --onyx: oklch(0.18 0.04 150);
-  --onyx-soft: oklch(0.24 0.05 150);
-  --cream: oklch(0.985 0.012 145);
+  /* Brand tokens (legacy names "gold"/"onyx" now map to brass & navy) */
+  --gold: oklch(0.74 0.11 85);
+  --gold-bright: oklch(0.84 0.09 88);
+  --gold-deep: oklch(0.55 0.1 82);
+  --onyx: oklch(0.21 0.05 265);
+  --onyx-soft: oklch(0.29 0.06 262);
+  --cream: oklch(0.972 0.008 85);
 
-  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.23 140) 0%, oklch(0.55 0.2 148) 100%);
-  --gradient-dark: linear-gradient(180deg, oklch(0.22 0.05 150) 0%, oklch(0.1 0.03 150) 100%);
-  --gradient-hero: linear-gradient(180deg, transparent 0%, oklch(0.12 0.03 150 / 0.88) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.84 0.09 88) 0%, oklch(0.63 0.11 82) 100%);
+  --gradient-dark: linear-gradient(180deg, oklch(0.27 0.06 263) 0%, oklch(0.15 0.04 265) 100%);
+  --gradient-hero: linear-gradient(180deg, transparent 0%, oklch(0.17 0.045 265 / 0.9) 100%);
 
-  --shadow-luxe: 0 30px 60px -20px oklch(0.18 0.04 150 / 0.35);
-  --shadow-gold: 0 20px 40px -15px oklch(0.7 0.22 140 / 0.45);
+  --shadow-luxe: 0 30px 60px -20px oklch(0.21 0.05 265 / 0.35);
+  --shadow-gold: 0 18px 36px -16px oklch(0.5 0.09 82 / 0.4);
 
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 
 .dark {
   --background: oklch(0.1 0.008 60);
