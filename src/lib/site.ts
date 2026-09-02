@@ -195,7 +195,7 @@ export const HOTELS: Hotel[] = [
     ],
     rooms: [
       {
-        name: "Single",
+        name: "Classic Single",
         price: 20500,
         beds: "1 single bed",
         guests: "1 guest",
@@ -211,7 +211,7 @@ export const HOTELS: Hotel[] = [
         image: mercyRoom2,
       },
       {
-        name: "Standard Double",
+        name: "Executive",
         price: 23000,
         beds: "1 large double bed",
         guests: "2 guests",
@@ -219,7 +219,7 @@ export const HOTELS: Hotel[] = [
         image: mercyRoom3,
       },
       {
-        name: "Executive",
+        name: "Deluxe",
         price: 24000,
         beds: "1 king bed",
         guests: "2 guests",
