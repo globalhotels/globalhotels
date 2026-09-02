@@ -107,7 +107,7 @@ export const HOTELS: Hotel[] = [
         image: peaceRoom5,
       },
       {
-        name: "Executive",
+        name: "Royal",
         price: 50000,
         beds: "1 king bed",
         guests: "2 guests",
