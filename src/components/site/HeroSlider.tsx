@@ -28,6 +28,17 @@ export function HeroSlider({ slides }: { slides: string[] }) {
         style={{ background: "linear-gradient(90deg, oklch(0.14 0.03 150 / 0.8) 0%, oklch(0.14 0.03 150 / 0.35) 55%, transparent 100%)" }}
       />
       <div className="absolute inset-0 bg-gradient-hero" />
+      <div className="absolute bottom-7 right-6 md:right-10 z-20 flex items-center gap-2.5">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            aria-label={`Show photo ${idx + 1}`}
+            onClick={() => setI(idx)}
+            className={`h-[3px] transition-all duration-500 ${idx === i ? "w-10 bg-gold" : "w-5 bg-white/45 hover:bg-white/70"}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }
