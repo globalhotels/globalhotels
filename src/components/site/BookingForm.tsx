@@ -87,7 +87,7 @@ export function BookingForm({ defaultHotel }: { defaultHotel?: string }) {
           Call {SITE.phoneDisplay}
         </a>
         <p className="text-sm text-white/70">
-          {room.name} at {hotel.name} — <span className="text-gold">{naira(room.price)}</span> per night
+          {room.name} at {hotel.name} — <span className="text-white font-semibold font-serif">{naira(room.price)}</span> per night
         </p>
       </div>
     </form>

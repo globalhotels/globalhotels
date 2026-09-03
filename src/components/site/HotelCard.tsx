@@ -19,8 +19,10 @@ export function HotelCard({ hotel, featured }: { hotel: Hotel; featured?: boolea
         <div className="absolute top-4 left-4 px-3 py-1 bg-gradient-gold text-onyx text-[10px] font-semibold tracking-[0.2em] uppercase">
           {hotel.badge}
         </div>
-        <div className="absolute bottom-4 left-4 px-3 py-1 bg-onyx/85 backdrop-blur text-white text-xs">
-          From <span className="text-gold font-semibold">{naira(priceFrom(hotel))}</span> / night
+        <div className="absolute bottom-4 left-4 px-4 py-2 bg-white text-onyx text-sm shadow-luxe border-l-4 border-gold">
+          <span className="text-onyx/60 text-xs">From</span>{" "}
+          <span className="font-serif text-xl font-semibold text-onyx">{naira(priceFrom(hotel))}</span>{" "}
+          <span className="text-onyx/60 text-xs">/ night</span>
         </div>
       </div>
       <div className={`p-6 md:p-8 flex flex-col flex-1 ${featured ? "lg:justify-center" : ""}`}>
