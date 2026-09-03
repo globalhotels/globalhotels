@@ -18,7 +18,7 @@ export function PropertyStrip({ activeSlug }: { activeSlug?: string }) {
           >
             <div className="text-[10px] tracking-[0.25em] uppercase opacity-70">{h.badge}</div>
             <div className="font-serif text-xl mt-1">{h.name}</div>
-            <div className="text-xs mt-1 opacity-80">From {naira(priceFrom(h))} / night</div>
+            <div className="text-xs mt-1 font-medium">From <span className="font-serif text-base font-semibold">{naira(priceFrom(h))}</span> / night</div>
           </Link>
         );
       })}

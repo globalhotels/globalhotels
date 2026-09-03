@@ -201,8 +201,11 @@
   .bg-gradient-dark { background: var(--gradient-dark); }
   .bg-gradient-hero { background: var(--gradient-hero); }
   .text-gold { color: var(--gold); }
+  .text-onyx { color: var(--onyx); }
+  .text-onyx-soft { color: var(--onyx-soft); }
   .bg-onyx { background-color: var(--onyx); }
   .bg-onyx-soft { background-color: var(--onyx-soft); }
+  .bg-gold { background-color: var(--gold); }
   .shadow-luxe { box-shadow: var(--shadow-luxe); }
   .shadow-gold { box-shadow: var(--shadow-gold); }
   .border-gold { border-color: var(--gold); }

@@ -75,7 +75,7 @@ export default function ContactPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-2xl mb-1">{h.name}</h3>
-                  <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">From {naira(priceFrom(h))} / night</p>
+                  <p className="text-onyx text-xs tracking-[0.2em] uppercase mb-4 font-semibold">From <span className="font-serif text-lg font-semibold">{naira(priceFrom(h))}</span> / night</p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">{h.address}</p>
                   <div className="flex flex-col sm:flex-row gap-3 mt-auto">
                     <a href={mapDirections(h.mapQuery)} target="_blank" rel="noopener noreferrer" className="flex-1 px-4 py-3 border border-foreground/20 hover:border-gold hover:text-gold text-xs font-semibold tracking-[0.2em] uppercase text-center flex items-center justify-center gap-2 transition">

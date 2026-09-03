@@ -40,7 +40,7 @@ export default function HotelPage() {
           <p className="mt-4 text-lg md:text-xl text-white/85 max-w-2xl">{hotel.tagline}</p>
           <div className="mt-7 flex flex-wrap gap-5 text-sm text-white/75">
             <span className="flex items-center gap-2 max-w-xl"><MapPin className="w-4 h-4 text-gold shrink-0" /> {hotel.address}</span>
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-gold" /> Rooms from {naira(priceFrom(hotel))} per night</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-gold" /> Rooms from <span className="font-serif text-lg font-semibold text-white">{naira(priceFrom(hotel))}</span> per night</span>
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#rooms" className="px-8 py-4 bg-gradient-gold text-onyx text-xs font-semibold tracking-[0.2em] uppercase shadow-gold">
@@ -170,7 +170,7 @@ export default function HotelPage() {
           <div className="mt-14 text-center max-w-2xl mx-auto">
             <h3 className="text-3xl md:text-4xl text-white mb-4">Book {hotel.name} today</h3>
             <p className="text-white/70 mb-8">
-              Our reception answers 24 hours a day. Rooms from {naira(priceFrom(hotel))} per night, or ask us
+              Our reception answers 24 hours a day. Rooms from <span className="font-serif font-semibold text-white">{naira(priceFrom(hotel))}</span> per night, or ask us
               about {others.map((h) => h.name).join(" and ")}.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

@@ -33,7 +33,10 @@ export default function Index() {
           <div className="gold-divider mb-6">Ibara GRA · Abeokuta · Ogun State</div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl leading-[1.05] max-w-4xl">
             Comfortable Hotel Rooms in Abeokuta from{" "}
-            <span className="text-gold italic">{naira(priceFrom(house5))}</span> a Night
+            <span className="relative inline-block text-onyx px-3 py-1 bg-white shadow-luxe font-serif font-semibold not-italic">
+              {naira(priceFrom(house5))}
+            </span>{" "}
+            a Night
           </h1>
           <p className="mt-6 text-lg md:text-xl text-white/85 max-w-2xl">
             Three well-kept hotels in one secure, serene neighbourhood — Peace Villa, House 5 and
@@ -151,7 +154,7 @@ export default function Index() {
             <div className="grid grid-cols-3 gap-4 mb-9">
               {[
                 { k: `${peace.rooms.length}`, v: "Room types" },
-                { k: naira(priceFrom(peace)), v: "From, per night" },
+                { k: <span className="font-serif font-semibold">{naira(priceFrom(peace))}</span>, v: "From, per night" },
                 { k: "24/7", v: "Front desk" },
               ].map(({ k, v }) => (
                 <div key={v} className="border-l-2 border-gold pl-4">

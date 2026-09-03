@@ -19,7 +19,7 @@ export default function RoomsPage() {
             Every room, every price — in one place
           </h1>
           <p className="mt-5 text-white/75 max-w-2xl">
-            11 room types across our three Abeokuta hotels, from {naira(20500)} to {naira(50000)} per night.
+            11 room types across our three Abeokuta hotels, from <span className="font-serif font-semibold text-white">{naira(20500)}</span> to <span className="font-serif font-semibold text-white">{naira(50000)}</span> per night.
             Choose a room and book it directly on WhatsApp.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -53,7 +53,7 @@ export default function RoomsPage() {
               <div>
                 <div className="gold-divider mb-4">{hotel.badge}</div>
                 <h2 className="text-3xl md:text-4xl">{hotel.name}</h2>
-                <p className="text-muted-foreground text-sm mt-2 max-w-xl">{hotel.tagline} · From {naira(priceFrom(hotel))} per night</p>
+                <p className="text-muted-foreground text-sm mt-2 max-w-xl">{hotel.tagline} · <span className="font-semibold text-foreground">From {naira(priceFrom(hotel))} per night</span></p>
               </div>
               <Link
                 to={`/hotels/${hotel.slug}`}
