@@ -9,12 +9,18 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { HotelCard } from "@/components/site/HotelCard";
 import { PropertyStrip } from "@/components/site/PropertyStrip";
+import { RoomCard } from "@/components/site/RoomCard";
 import { HOTELS, SITE, enquiryLink, mapEmbed, naira, priceFrom } from "@/lib/site";
 import snooker1 from "@/assets/snooker-1.jpg";
 import snooker2 from "@/assets/snooker-2.jpg";
 import snooker3 from "@/assets/snooker-3.jpg";
 
 const [peace, house5, mercy] = HOTELS;
+const FEATURED_ROOMS = [
+  { room: peace.rooms[2], hotelName: peace.name },
+  { room: house5.rooms[1], hotelName: house5.name },
+  { room: mercy.rooms[3] ?? mercy.rooms[0], hotelName: mercy.name },
+];
 const HERO_SLIDES = [peace.gallery[0], peace.gallery[2], peace.gallery[1], peace.gallery[7]];
 
 export default function Index() {
@@ -110,6 +116,62 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      {/* Guest favourites */}
+      <section className="py-20 md:py-28">
+        <div className="container-luxe">
+          <SectionHeader
+            eyebrow="Guest favourites"
+            title="Our most-booked rooms this season"
+            description="Real photos, real rates — tap any room to send us the booking straight away on WhatsApp."
+          />
+          <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+            {FEATURED_ROOMS.map(({ room, hotelName }) => (
+              <RoomCard key={`${hotelName}-${room.name}`} room={room} hotelName={hotelName} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flagship spotlight */}
+      <section className="py-20 md:py-28 bg-secondary">
+        <div className="container-luxe grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-2 gap-3">
+            <img src={peace.gallery[0]} alt="Peace Villa exterior in Ibara Housing Estate, Abeokuta" loading="lazy" className="col-span-2 w-full aspect-[16/10] object-cover shadow-luxe" />
+            <img src={peace.gallery[1]} alt="Peace Villa guest room" loading="lazy" className="w-full aspect-square object-cover" />
+            <img src={peace.gallery[3]} alt="Peace Villa suite interior" loading="lazy" className="w-full aspect-square object-cover" />
+          </div>
+          <div>
+            <div className="gold-divider mb-5">Our flagship</div>
+            <h2 className="text-3xl md:text-5xl leading-tight mb-6">Peace Villa — the address our guests keep returning to</h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              {peace.tagline} — spacious rooms, included breakfast,
+              generous parking and a calm, tree-lined street minutes from Abeokuta's business district.
+            </p>
+            <div className="grid grid-cols-3 gap-4 mb-9">
+              {[
+                { k: `${peace.rooms.length}`, v: "Room types" },
+                { k: naira(priceFrom(peace)), v: "From, per night" },
+                { k: "24/7", v: "Front desk" },
+              ].map(({ k, v }) => (
+                <div key={v} className="border-l-2 border-gold pl-4">
+                  <div className="font-serif text-2xl md:text-3xl">{k}</div>
+                  <div className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">{v}</div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <Link to={`/hotels/${peace.slug}`} className="px-8 py-4 bg-gradient-gold text-onyx text-xs font-semibold tracking-[0.2em] uppercase shadow-gold hover:opacity-90 transition">
+                Explore Peace Villa
+              </Link>
+              <a href={enquiryLink(peace.name)} target="_blank" rel="noopener noreferrer" className="px-8 py-4 border border-foreground/25 hover:border-gold hover:text-gold text-xs font-semibold tracking-[0.2em] uppercase transition flex items-center gap-2">
+                <MessageCircle className="w-4 h-4" /> Book Peace Villa
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       {/* Why stay */}
       <section className="py-20 md:py-28">
