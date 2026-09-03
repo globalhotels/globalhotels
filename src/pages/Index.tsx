@@ -9,12 +9,18 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { HotelCard } from "@/components/site/HotelCard";
 import { PropertyStrip } from "@/components/site/PropertyStrip";
+import { RoomCard } from "@/components/site/RoomCard";
 import { HOTELS, SITE, enquiryLink, mapEmbed, naira, priceFrom } from "@/lib/site";
 import snooker1 from "@/assets/snooker-1.jpg";
 import snooker2 from "@/assets/snooker-2.jpg";
 import snooker3 from "@/assets/snooker-3.jpg";
 
 const [peace, house5, mercy] = HOTELS;
+const FEATURED_ROOMS = [
+  { room: peace.rooms[2], hotelName: peace.name },
+  { room: house5.rooms[1], hotelName: house5.name },
+  { room: mercy.rooms[3] ?? mercy.rooms[0], hotelName: mercy.name },
+];
 const HERO_SLIDES = [peace.gallery[0], peace.gallery[2], peace.gallery[1], peace.gallery[7]];
 
 export default function Index() {
@@ -139,7 +145,7 @@ export default function Index() {
             <div className="gold-divider mb-5">Our flagship</div>
             <h2 className="text-3xl md:text-5xl leading-tight mb-6">Peace Villa — the address our guests keep returning to</h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              {peace.tagline ?? "Our largest and most refined property"} — spacious rooms, included breakfast,
+              {peace.tagline} — spacious rooms, included breakfast,
               generous parking and a calm, tree-lined street minutes from Abeokuta's business district.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-9">
