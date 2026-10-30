@@ -82,7 +82,7 @@ export default function Index() {
       <section className="py-10 border-b border-border">
         <div className="container-luxe grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { i: BedDouble, t: "11 room types", d: "From ₦20,500 to ₦50,000" },
+            { i: BedDouble, t: "11 room types", d: "From ₦20,500 to ₦55,000" },
             { i: Zap, t: "24-hour power", d: "Backup generator on site" },
             { i: Wifi, t: "Fast free Wi-Fi", d: "Work-ready in every room" },
             { i: Car, t: "Secure parking", d: "Gated, watched compounds" },

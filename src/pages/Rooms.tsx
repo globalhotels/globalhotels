@@ -19,7 +19,7 @@ export default function RoomsPage() {
             Every room, every price — in one place
           </h1>
           <p className="mt-5 text-white/75 max-w-2xl">
-            11 room types across our three Abeokuta hotels, from <span className="font-serif font-semibold text-white">{naira(20500)}</span> to <span className="font-serif font-semibold text-white">{naira(50000)}</span> per night.
+            11 room types across our three Abeokuta hotels, from <span className="font-serif font-semibold text-white">{naira(20500)}</span> to <span className="font-serif font-semibold text-white">{naira(55000)}</span> per night.
             Choose a room and book it directly on WhatsApp.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

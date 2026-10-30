@@ -92,7 +92,7 @@ export const HOTELS: Hotel[] = [
       },
       {
         name: "Standard",
-        price: 30000,
+        price: 32000,
         beds: "1 double bed",
         guests: "2 guests",
         features: ["Air conditioning", "En-suite with hot water", "Smart TV", "Free Wi-Fi", "Work desk", "Breakfast included"],
