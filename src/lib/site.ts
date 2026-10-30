@@ -84,7 +84,7 @@ export const HOTELS: Hotel[] = [
     rooms: [
       {
         name: "Economy Single",
-        price: 25000,
+        price: 30000,
         beds: "1 single bed",
         guests: "1 guest",
         features: ["Air conditioning", "En-suite bathroom", "Smart TV", "Free Wi-Fi", "Breakfast included"],
@@ -92,7 +92,7 @@ export const HOTELS: Hotel[] = [
       },
       {
         name: "Standard",
-        price: 30000,
+        price: 32000,
         beds: "1 double bed",
         guests: "2 guests",
         features: ["Air conditioning", "En-suite with hot water", "Smart TV", "Free Wi-Fi", "Work desk", "Breakfast included"],
@@ -108,7 +108,7 @@ export const HOTELS: Hotel[] = [
       },
       {
         name: "Royal",
-        price: 50000,
+        price: 55000,
         beds: "1 king bed",
         guests: "2 guests",
         features: ["Our most spacious room", "Private lounge area", "Premium bathroom", "Smart TV", "Free Wi-Fi", "Breakfast included"],
