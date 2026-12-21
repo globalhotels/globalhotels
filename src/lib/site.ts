@@ -6,12 +6,8 @@ import peaceRoom4 from "@/assets/peace-room-4.jpg";
 import peaceRoom5 from "@/assets/peace-room-5.jpg";
 import peaceRoom6 from "@/assets/peace-room-6.jpg";
 import peaceBathroom from "@/assets/peace-bathroom.jpg";
-import house5Exterior from "@/assets/house5-exterior.jpg";
 import house5Room1 from "@/assets/house5-room-1.jpg";
 import house5Room2 from "@/assets/house5-room-2.jpg";
-import house5Lounge from "@/assets/house5-lounge.jpg";
-import house5Driveway from "@/assets/house5-driveway.jpg";
-import house5Driveway2 from "@/assets/house5-driveway-2.jpg";
 import mercyExterior from "@/assets/mercy-exterior.jpg";
 import mercyRoom1 from "@/assets/mercy-room-1.jpg";
 import mercyRoom2 from "@/assets/mercy-room-2.jpg";
@@ -129,7 +125,7 @@ export const HOTELS: Hotel[] = [
       "No. 5 Sobosowemimo Crescent (landmark: former Governor Amosun House, Opic Building), opposite Iyusim School, after Ogun State Housing Corporation, Ibara Housing Estate, Abeokuta 110252, Ogun State.",
     mapQuery: "Sobosowemimo Crescent, Ibara Housing Estate, Abeokuta, Ogun State",
     cover: house5Room1,
-    gallery: [house5Room1, house5Room2, house5Lounge, house5Driveway, house5Driveway2, house5Exterior],
+    gallery: [house5Room1, house5Room2],
     amenities: [
       "Free Wi-Fi",
       "Air conditioning",
@@ -164,7 +160,7 @@ export const HOTELS: Hotel[] = [
         beds: "1 king bed",
         guests: "2 guests",
         features: ["Largest room at House 5", "Seating area", "Air conditioning", "Smart TV", "Free Wi-Fi"],
-        image: house5Lounge,
+        image: house5Room2,
       },
     ],
   },

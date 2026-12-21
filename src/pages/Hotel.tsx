@@ -24,13 +24,18 @@ export default function HotelPage() {
   }
 
   const others = HOTELS.filter((h) => h.slug !== hotel.slug);
+  const overviewImages = hotel.gallery.length <= 2 ? hotel.gallery : hotel.gallery.slice(1, 5);
 
   return (
     <SiteLayout>
       {/* Hero */}
       <section className="relative min-h-[85svh] flex items-end pb-14 md:pb-20 text-white">
         <div className="absolute inset-0">
-          <img src={hotel.gallery[0]} alt={`${hotel.name} in Abeokuta`} className="w-full h-full object-cover" />
+          <img
+            src={hotel.gallery[0]}
+            alt={hotel.slug === "house-5" ? "House 5 guest room" : `${hotel.name} in Abeokuta`}
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-onyx/60" />
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
@@ -87,7 +92,7 @@ export default function HotelPage() {
             </a>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {hotel.gallery.slice(1, 5).map((img, i) => (
+            {overviewImages.map((img, i) => (
               <img
                 key={i}
                 src={img}
@@ -142,7 +147,7 @@ export default function HotelPage() {
               <div key={i} className="overflow-hidden aspect-[4/3]">
                 <img
                   src={src}
-                  alt={`${hotel.name} photo ${i + 1}`}
+                  alt={hotel.slug === "house-5" ? `House 5 room ${i + 1}` : `${hotel.name} photo ${i + 1}`}
                   loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1200ms]"
                 />
